@@ -7,7 +7,15 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Group-isolated scroll reveal (GPU opacity + transform only)
+  // 1. Staggered & group-isolated scroll reveal (GPU opacity + transform only)
+  document.querySelectorAll('.reveal-group').forEach((group) => {
+    const items = group.querySelectorAll('.kpi-card, .service-card, .case-card, .credentials-item, .project-card');
+    items.forEach((item, idx) => {
+      item.classList.add('stagger-item');
+      item.style.setProperty('--stagger', String(idx % 6));
+    });
+  });
+
   const revealGroups = document.querySelectorAll('.reveal-group');
   if (revealGroups.length) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -22,10 +30,89 @@
             }
           }
         },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
       );
       revealGroups.forEach((el) => io.observe(el));
     }
+  }
+
+  // 1b. Cursor Spotlight & Subtle Magnetic CTA (Fine Pointer + Motion Allowed)
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isFinePointer && !prefersReducedMotion) {
+    document
+      .querySelectorAll('.hero-card, .service-card, .credentials-item, .kpi-card, .case-card, .project-card')
+      .forEach((el) => el.setAttribute('data-spotlight', ''));
+
+    let pendingSpotlight = null;
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest('[data-spotlight]');
+        if (!card) return;
+        if (pendingSpotlight) cancelAnimationFrame(pendingSpotlight);
+        pendingSpotlight = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+          card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+        });
+      },
+      { passive: true }
+    );
+
+    document.querySelectorAll('.btn').forEach((btn) => {
+      btn.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+          btn.style.setProperty('--bx', `${dx.toFixed(1)}px`);
+          btn.style.setProperty('--by', `${dy.toFixed(1)}px`);
+        },
+        { passive: true }
+      );
+      btn.addEventListener('pointerleave', () => {
+        btn.style.setProperty('--bx', '0px');
+        btn.style.setProperty('--by', '0px');
+      });
+    });
+  }
+
+  // 1c. Interactive Before / After Comparison Sliders
+  document.querySelectorAll('.ba-compare').forEach((compare) => {
+    const range = compare.querySelector('.ba-compare__range');
+    if (!range) return;
+    const updatePos = () => {
+      compare.style.setProperty('--pos', `${range.value}%`);
+    };
+    range.addEventListener('input', updatePos);
+    updatePos();
+  });
+
+  // 1d. Scroll Progress & Hero Parallax Fallback (for browsers without scroll-driven CSS)
+  const supportsScrollTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+  if (!supportsScrollTimeline && !prefersReducedMotion) {
+    const progressEl = document.querySelector('.scroll-progress');
+    const heroImg = document.querySelector('.hero__media img');
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        if (progressEl) {
+          progressEl.style.transform = `scaleX(${Math.min(1, window.scrollY / maxScroll).toFixed(4)})`;
+        }
+        if (heroImg && window.scrollY < window.innerHeight * 1.2) {
+          const shift = Math.min(48, window.scrollY * 0.08);
+          heroImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.04)`;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   // 2. Mobile drawer aria-expanded sync with native Popover API

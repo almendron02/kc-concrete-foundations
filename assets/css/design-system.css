@@ -70,6 +70,73 @@
 }
 
 /* ==========================================================================
+   Cross-Document View Transitions (App-like Page Flow)
+   ========================================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-fade-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-slide-in 340ms var(--ease-out-expo) both;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Scroll Progress Hairline (GPU scaleX driven by scroll) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--brand-500);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 200;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-progress-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-progress {
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ==========================================================================
    Reset & Safeguards
    ========================================================================== */
 *,
@@ -191,6 +258,17 @@ textarea {
 .section {
   padding-block: var(--section-space);
   position: relative;
+}
+
+/* Architectural Section Transitions (Layered Overlap & Curved Lift) */
+.section--subtle,
+.section--dark,
+.section--brand {
+  border-top-left-radius: clamp(16px, 2.5vw, 28px);
+  border-top-right-radius: clamp(16px, 2.5vw, 28px);
+  margin-block-start: -16px;
+  padding-block-start: calc(var(--section-space) + 16px);
+  box-shadow: 0 -12px 36px -18px rgba(21, 21, 21, 0.22);
 }
 
 .section--subtle {
@@ -318,7 +396,12 @@ textarea {
   cursor: pointer;
   background-color: var(--ink-950);
   color: var(--white);
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform 240ms var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(0.97);
 }
 
 .btn--accent {
@@ -455,12 +538,7 @@ textarea {
   position: relative;
 }
 
-.nav-link:hover,
-.nav-link[aria-current="page"] {
-  color: var(--white);
-}
-
-.nav-link[aria-current="page"]::after {
+.nav-link::after {
   content: "";
   position: absolute;
   left: 0;
@@ -468,6 +546,19 @@ textarea {
   bottom: 0;
   height: 2px;
   background-color: var(--brand-500);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--white);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -725,12 +816,114 @@ textarea {
   overflow: hidden;
   background-color: var(--surface-100);
   box-shadow: var(--shadow-light);
+  position: relative;
 }
 
 .media-frame img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 760ms var(--ease-out-expo);
+}
+
+.reveal-group.is-visible .media-frame img {
+  transform: scale(1);
+}
+
+/* Interactive Before / After Media Showcase Slider */
+.ba-compare {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--ink-950);
+  aspect-ratio: 16 / 10;
+  user-select: none;
+  --pos: 52%;
+}
+
+.ba-compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ba-compare__after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--pos));
+  will-change: clip-path;
+}
+
+.ba-compare__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  background-color: var(--brand-500);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ba-compare__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--brand-500);
+  color: var(--ink-950);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(21, 21, 21, 0.45);
+  border: 2px solid var(--white);
+}
+
+.ba-compare__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+
+.ba-compare__range:focus-visible + .ba-compare__divider .ba-compare__handle {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.ba-compare__label {
+  position: absolute;
+  top: 0.65rem;
+  z-index: 2;
+  padding: 0.25rem 0.55rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ba-compare__label--before {
+  left: 0.65rem;
+  background-color: rgba(21, 21, 21, 0.88);
+  color: var(--white);
+}
+
+.ba-compare__label--after {
+  right: 0.65rem;
+  background-color: var(--brand-500);
+  color: var(--ink-950);
 }
 
 @media (max-width: 900px) {
@@ -1352,18 +1545,116 @@ dialog.lightbox::backdrop {
 }
 
 /* ==========================================================================
+   Cursor Spotlight, Parallax, Staggered Scroll Reveals & Micro-Interactions
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-spotlight] {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(241, 104, 34, 0.18),
+      transparent 65%
+    );
+    transition: opacity 280ms ease;
+    z-index: 1;
+  }
+
+  .kpi-card[data-spotlight]::after,
+  .case-card[data-spotlight]::after,
+  .project-card[data-spotlight]::after {
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(241, 104, 34, 0.10),
+      transparent 65%
+    );
+  }
+
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+}
+
+.filter-btn {
+  transition: transform 180ms var(--ease-out-expo), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+}
+
+.filter-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.project-card {
+  transition: transform 320ms var(--ease-out-expo), box-shadow 320ms var(--ease-out-expo);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-card__media {
+  overflow: hidden;
+}
+
+.project-card__media img {
+  transition: transform 520ms var(--ease-out-expo);
+}
+
+.project-card:hover .project-card__media img {
+  transform: scale(1.04);
+}
+
+/* Subtle Scroll-Driven Parallax on Hero Media */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes hero-parallax-drift {
+      from { transform: translate3d(0, 0, 0) scale(1.02); }
+      to   { transform: translate3d(0, 10%, 0) scale(1.08); }
+    }
+    .hero__media img {
+      animation: hero-parallax-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* ==========================================================================
    Scroll Reveal (Group-Isolated Opacity + GPU Transform Only, >= 24 FPS)
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-group {
     isolation: isolate;
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 420ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 460ms var(--ease-out-expo), transform 460ms var(--ease-out-expo);
   }
   .reveal-group.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  .reveal-group .stagger-item {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 480ms var(--ease-out-expo), transform 480ms var(--ease-out-expo);
+    transition-delay: calc(var(--stagger, 0) * 65ms);
+  }
+
+  .reveal-group.is-visible .stagger-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
