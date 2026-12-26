@@ -48,7 +48,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home-page">
   <div class="scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -71,13 +71,6 @@
           <a href="index.html" aria-current="true">EN</a>
           <a href="es/index.html" lang="es">ES</a>
         </div>
-        <a href="estimate.html" class="btn btn--accent">
-          <span>Request Estimate</span>
-          <span class="btn__icon-box" aria-hidden="true">
-            <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-            <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-          </span>
-        </a>
         <button type="button" class="nav-toggle" popovertarget="mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
@@ -101,17 +94,17 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- Hero (Light Architectural Cutout Frame — Single CTA + Floating Preview Card) -->
+    <!-- Homepage hero: architectural title cutout, photography and one action -->
     <section class="hero-light">
       <div class="container">
         <div class="hero-frame">
           <div class="hero__media" aria-hidden="true">
             <img src="assets/img/hero-cover.png" alt="" width="2560" height="1196" fetchpriority="high">
           </div>
-          <div class="hero__scrim" aria-hidden="true"></div>
 
           <div class="hero-cutout">
-            <h1 class="display-xl">Strong foundations<br>since <span class="text-highlight">2013.</span></h1>
+            <h1 class="display-xl">Strong foundations<br>since <span class="hero-year">2013.</span></h1>
+            <p class="hero-intro">Commercial and residential concrete across Alabama and Georgia.</p>
           </div>
 
           <div class="hero-cta-wrap">
@@ -124,17 +117,6 @@
             </a>
           </div>
 
-          <a href="services.html" class="hero-float-card">
-            <div class="hero-float-card__img">
-              <img src="assets/img/srv-slabs.jpg" alt="Commercial and residential concrete slabs" width="2560" height="1882">
-            </div>
-            <div class="hero-float-card__title">Commercial &amp; Residential Concrete</div>
-            <p class="hero-float-card__desc">Slabs, footings, walls &amp; flatwork poured across Alabama &amp; Georgia. English &amp; Spanish.</p>
-            <span class="hero-float-card__link">
-              <span>Explore services</span>
-              <span aria-hidden="true">&rarr;</span>
-            </span>
-          </a>
         </div>
       </div>
     </section>
