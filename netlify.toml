@@ -1,2 +1,4 @@
 [build]
+  # The HTML, CSS and JavaScript are already deployable; no npm build is needed.
+  command = "test -f index.html && test -f assets/css/design-system.css && test -f assets/js/site.js && echo 'Static site ready for deployment'"
   publish = "."
