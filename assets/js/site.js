@@ -7,84 +7,66 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0. Architectural Section Transitions & Cross-Browser Page Transitions
-  const sectionsToTransition = [...document.querySelectorAll('main > section')].slice(1);
-  if (sectionsToTransition.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
-    sectionsToTransition.forEach((sec) => sec.classList.add('section-transition'));
-    const secObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            secObserver.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.04 }
-    );
-    sectionsToTransition.forEach((sec) => secObserver.observe(sec));
-  }
-
-  // Page transition curtain fallback for browsers without native @view-transition
-  if (!prefersReducedMotion) {
+  // 0. Cross-document transitions: use the native API where available,
+  // and a short light curtain + entry reveal elsewhere.
+  if (!prefersReducedMotion && !('onpagereveal' in window)) {
     const curtain = document.createElement('div');
     curtain.className = 'page-curtain';
     curtain.setAttribute('aria-hidden', 'true');
     document.body.append(curtain);
-
+    document.body.classList.add('page-enter');
+    let navigating = false;
     window.addEventListener('pageshow', () => {
+      navigating = false;
       curtain.classList.remove('is-active');
     });
-
-    const hasNativeCrossDocVT = 'onpagereveal' in window;
-    if (!hasNativeCrossDocVT) {
-      document.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const link = e.target.closest('a[href]');
-        if (!link) return;
-        if (link.target === '_blank' || link.hasAttribute('download')) return;
-        const rawHref = link.getAttribute('href') || '';
-        if (rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
-        const url = new URL(link.href, window.location.href);
-        if (url.origin !== window.location.origin) return;
-        if (url.pathname === window.location.pathname && url.hash) return;
-
-        e.preventDefault();
-        curtain.classList.add('is-active');
-        setTimeout(() => {
-          window.location.href = url.href;
-        }, 210);
-      });
-    }
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest('a[href]');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      e.preventDefault();
+      if (navigating) return;
+      navigating = true;
+      curtain.classList.add('is-active');
+      setTimeout(() => location.assign(url.href), 210);
+    });
   }
 
-  // 1. Staggered & group-isolated scroll reveal (GPU opacity + transform only)
-  document.querySelectorAll('.reveal-group').forEach((group) => {
-    const items = group.querySelectorAll('.kpi-card, .service-card, .case-card, .credentials-item, .project-card');
-    items.forEach((item, idx) => {
-      item.classList.add('stagger-item');
-      item.style.setProperty('--stagger', String(idx % 6));
+  // 1. Reveal each subsequent section once, without moving its background.
+  // No JavaScript, reduced motion, anchor navigation and keyboard focus remain usable.
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = [...document.querySelectorAll('main > section:not(:first-child) > .container')];
+    const show = (el) => {
+      el.classList.remove('section-reveal-pending');
+      el.classList.add('section-reveal-visible', 'is-visible');
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -24px 0px', threshold: 0 });
+    revealTargets.forEach((target) => {
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        target.classList.add('is-visible');
+        return;
+      }
+      target.querySelectorAll('.kpi-card, .service-card, .case-card, .credentials-item, .project-card').forEach((item, idx) => {
+        item.classList.add('stagger-item');
+        item.style.setProperty('--stagger', String(idx % 6));
+      });
+      target.classList.add('section-reveal-pending');
+      target.addEventListener('focusin', () => { show(target); io.unobserve(target); }, { once: true });
+      io.observe(target);
     });
-  });
-
-  const revealGroups = document.querySelectorAll('.reveal-group');
-  if (revealGroups.length) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      revealGroups.forEach((el) => el.classList.add('is-visible'));
-    } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          }
-        },
-        { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
-      );
-      revealGroups.forEach((el) => io.observe(el));
-    }
+  } else {
+    document.querySelectorAll('.reveal-group').forEach((el) => el.classList.add('is-visible'));
   }
 
   // 1b. Cursor Spotlight & Subtle Magnetic CTA (Fine Pointer + Motion Allowed)
@@ -140,46 +122,72 @@
     updatePos();
   });
 
-  // 1d. Scroll Progress & Hero Parallax Fallback (for browsers without scroll-driven CSS)
-  const supportsScrollTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-  if (!supportsScrollTimeline && !prefersReducedMotion) {
-    const progressEl = document.querySelector('.scroll-progress');
-    const heroImg = document.querySelector('.hero__media img');
+  // 1d. Smooth, bounded parallax on every hero; one passive scroll listener.
+  if (!prefersReducedMotion) {
+    const media = [...document.querySelectorAll('.hero__media, .page-hero__media')];
+    const progress = !CSS.supports('animation-timeline: scroll()') ? document.querySelector('.scroll-progress') : null;
     let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const doc = document.documentElement;
-        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-        if (progressEl) {
-          progressEl.style.transform = `scaleX(${Math.min(1, window.scrollY / maxScroll).toFixed(4)})`;
-        }
-        if (heroImg && window.scrollY < window.innerHeight * 1.2) {
-          const shift = Math.min(48, window.scrollY * 0.08);
-          heroImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.04)`;
-        }
-        ticking = false;
+    const update = () => {
+      ticking = false;
+      media.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const distance = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+        el.style.setProperty('--parallax-y', Math.round(distance * rect.height * 0.075) + 'px');
       });
+      if (progress) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.style.transform = 'scaleX(' + Math.min(1, window.scrollY / maxScroll) + ')';
+      }
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    schedule();
   }
 
-  // 2. Mobile drawer aria-expanded sync with native Popover API
+  // 2. Accessible mobile drawer, with support for browsers without Popover.
   const navToggle = document.querySelector('[popovertarget="mobile-drawer"]');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (navToggle && mobileDrawer) {
-    mobileDrawer.addEventListener('toggle', (e) => {
-      navToggle.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
-    });
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (mobileDrawer.matches(':popover-open')) {
-          mobileDrawer.hidePopover();
-        }
+    const nativePopover = typeof mobileDrawer.showPopover === 'function' && typeof mobileDrawer.hidePopover === 'function';
+    const isOpen = () => nativePopover ? mobileDrawer.matches(':popover-open') : mobileDrawer.hasAttribute('data-open');
+    const sync = () => {
+      const open = isOpen();
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? navToggle.dataset.closeLabel : navToggle.dataset.openLabel);
+    };
+    const close = (restoreFocus = false) => {
+      if (!isOpen()) return;
+      if (nativePopover) mobileDrawer.hidePopover();
+      else mobileDrawer.removeAttribute('data-open');
+      sync();
+      if (restoreFocus) navToggle.focus();
+    };
+    if (nativePopover) {
+      mobileDrawer.addEventListener('toggle', sync);
+    } else {
+      mobileDrawer.removeAttribute('popover');
+      navToggle.addEventListener('click', () => {
+        mobileDrawer.toggleAttribute('data-open');
+        sync();
+        if (isOpen()) mobileDrawer.querySelector('a')?.focus();
       });
-    });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen()) close(true);
+      });
+      document.addEventListener('click', (event) => {
+        if (isOpen() && !mobileDrawer.contains(event.target) && !navToggle.contains(event.target)) close();
+      });
+    }
+    mobileDrawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => close()));
+    const desktopNav = window.matchMedia('(min-width: 1181px)');
+    desktopNav.addEventListener?.('change', (event) => { if (event.matches) close(); });
+    sync();
   }
 
   // 3. Project Gallery Filter Buttons
