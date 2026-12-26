@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Your Free Estimate &amp; Contact | KC Concrete Foundations LLC</title>
+  <meta name="description" content="Request a free concrete foundation, slab, wall, or driveway estimate from KC Concrete Foundations LLC. Upload plans, email estimates@kcconcretefoundations.com, or call +1 678 629 7100.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Request a Free Estimate | KC Concrete Foundations LLC">
+  <meta property="og:description" content="Direct bilingual estimates in English &amp; Spanish for commercial and residential concrete across Alabama &amp; Georgia.">
+  <meta property="og:image" content="assets/img/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/kc-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design-system.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="KC Concrete Foundations Home">
+        <img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062">
+      </a>
+      <nav aria-label="Primary" class="nav-links">
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="credentials.html" class="nav-link">Credentials</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="estimate.html" class="nav-link" aria-current="page">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="locale-switch" role="group" aria-label="Language selector">
+          <a href="index.html" aria-current="true">EN</a>
+          <a href="es/index.html" lang="es">ES</a>
+        </div>
+        <a href="estimate.html" class="btn btn--accent">
+          <span>Request Estimate</span>
+          <span class="btn__icon-box" aria-hidden="true">
+            <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
+            <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
+          </span>
+        </a>
+        <button type="button" class="nav-toggle" popovertarget="mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" popover="auto" aria-label="Mobile" class="mobile-drawer">
+      <div class="mobile-drawer__links">
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="credentials.html">Credentials</a>
+        <a href="about.html">About Us</a>
+        <a href="estimate.html">Request Estimate</a>
+      </div>
+      <div>
+        <p class="mono" style="color: var(--brand-200); margin-block-end: 0.5rem;">ENGLISH &amp; SPANISH DISPATCH</p>
+        <p class="tel-num" style="font-size: 1.25rem; font-weight: 700;">+1 678 629 7100</p>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container page-hero__copy">
+        <span class="eyebrow">FREE NO-OBLIGATION ESTIMATE</span>
+        <h1 class="display-xl">Send your plans or jobsite details today.</h1>
+        <p class="lead" style="margin-block-start: 1rem;">
+          Plans reviewed within 1 business day. Reach our bilingual English &amp; Spanish estimating desk via the form below, email, or phone.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--subtle">
+      <div class="container estimate-layout">
+        <div class="form-card">
+          <h2 id="estimate-heading" class="display-md" style="margin-block-end: 1.5rem;">Project &amp; Plan Submission</h2>
+
+          <form id="estimate-form" aria-labelledby="estimate-heading" method="post" action="#" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="company-name">Company or Homeowner Name <span aria-hidden="true">*</span></label>
+                <span id="company-hint" class="field__hint">Full name or company name</span>
+                <input type="text" id="company-name" name="company_name" required autocomplete="organization" aria-describedby="company-hint" data-error="company-error">
+                <div id="company-error" class="field__error">Please enter your company or full name.</div>
+              </div>
+
+              <div class="field">
+                <label for="contact-phone">Contact Phone Number <span aria-hidden="true">*</span></label>
+                <span id="phone-hint" class="field__hint">Best number for site scheduling</span>
+                <input type="tel" id="contact-phone" name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="phone-hint" data-error="phone-error">
+                <div id="phone-error" class="field__error">Please enter a valid contact phone number.</div>
+              </div>
+
+              <div class="field">
+                <label for="company-email">Email Address <span aria-hidden="true">*</span></label>
+                <span id="email-hint" class="field__hint">Format: name@company.com</span>
+                <input type="email" id="company-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="email-hint" data-error="email-error">
+                <div id="email-error" class="field__error">Enter an email address in the format name@company.com.</div>
+              </div>
+
+              <div class="field">
+                <label for="service-scope">Primary Scope</label>
+                <span id="scope-hint" class="field__hint">Select your main concrete need</span>
+                <select id="service-scope" name="scope" aria-describedby="scope-hint">
+                  <option value="Monolithic or Block Slab">Monolithic or Block Slab</option>
+                  <option value="Concrete Walls / Basement / Sea Wall">Concrete Walls / Basement / Sea Wall</option>
+                  <option value="Footings &amp; Columns">Footings &amp; Columns</option>
+                  <option value="Concrete Flatwork">Concrete Flatwork</option>
+                  <option value="Driveway, Patio, Porch, or Parking">Driveway, Patio, Porch, or Parking</option>
+                  <option value="Repair &amp; Additions">Repair &amp; Additions</option>
+                  <option value="Concrete Finishing">Concrete Finishing</option>
+                </select>
+              </div>
+
+              <div class="field field--full">
+                <label for="company-address">Company / Billing Address</label>
+                <input type="text" id="company-address" name="company_address" autocomplete="street-address">
+              </div>
+
+              <div class="field field--full">
+                <label for="jobsite-address">Job Site Address <span aria-hidden="true">*</span></label>
+                <span id="jobsite-hint" class="field__hint">Street, city, and state (AL or GA)</span>
+                <input type="text" id="jobsite-address" name="jobsite_address" required aria-describedby="jobsite-hint" data-error="jobsite-error">
+                <div id="jobsite-error" class="field__error">Please provide the job site address or city/lot location.</div>
+              </div>
+
+              <div class="field field--full">
+                <label for="job-description">Brief Job Description <span aria-hidden="true">*</span></label>
+                <span id="desc-hint" class="field__hint">Approx. square footage, thickness, schedule target, or access notes</span>
+                <textarea id="job-description" name="description" required aria-describedby="desc-hint" data-error="desc-error"></textarea>
+                <div id="desc-error" class="field__error">Please describe the scope of work so we can prepare your estimate.</div>
+              </div>
+
+              <div class="field field--full">
+                <label for="plan-files">Upload Your Files (Plans, Drawings, Site Photos)</label>
+                <span id="files-hint" class="field__hint">PDF, PNG, or JPG drawings &amp; site plans</span>
+                <input type="file" id="plan-files" name="attachments" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" aria-describedby="files-hint" style="padding: 0.55rem;">
+                <p id="file-list-output" class="mono" style="font-size: 0.8125rem; color: var(--ink-600);"></p>
+              </div>
+            </div>
+
+            <div style="margin-block-start: 1.75rem;">
+              <button type="submit" class="btn btn--accent">
+                <span>Submit Estimate Request</span>
+                <span class="btn__icon-box" aria-hidden="true">
+                  <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
+                  <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <div id="estimate-status" class="form-status" role="status" hidden></div>
+          </form>
+        </div>
+
+        <aside style="display: grid; gap: 1.25rem;">
+          <div class="form-card" style="background-color: var(--ink-950); color: var(--white);">
+            <span class="eyebrow">DIRECT ESTIMATING DESK</span>
+            <h2 class="display-md">Call or Email Directly</h2>
+            <p style="color: var(--text-on-dark-muted); margin-block: 0.75rem 1.25rem;">
+              English &amp; Spanish customer service available for builders, commercial superintendents, and homeowners.
+            </p>
+            <div style="display: grid; gap: 0.75rem;">
+              <div>
+                <span class="mono" style="font-size: 0.75rem; color: var(--brand-200);">PHONE</span>
+                <p><a href="tel:+16786297100" class="tel-num" style="font-size: 1.25rem; font-weight: 700;">+1 678 629 7100</a></p>
+              </div>
+              <div>
+                <span class="mono" style="font-size: 0.75rem; color: var(--brand-200);">ESTIMATES EMAIL</span>
+                <p><a href="mailto:estimates@kcconcretefoundations.com" style="font-weight: 600;">estimates@kcconcretefoundations.com</a></p>
+              </div>
+              <div>
+                <span class="mono" style="font-size: 0.75rem; color: var(--brand-200);">GENERAL OFFICE</span>
+                <p><a href="mailto:Office@KCConcreteFoundations.com" style="font-weight: 600;">Office@KCConcreteFoundations.com</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <span class="eyebrow">LOCATIONS</span>
+            <div style="display: grid; gap: 1rem;">
+              <div>
+                <strong>Physical Address</strong>
+                <p style="color: var(--ink-600);">3015 Wyndham Industrial Drive<br>Opelika, AL 36804, United States</p>
+              </div>
+              <div>
+                <strong>Billing Address</strong>
+                <p style="color: var(--ink-600);">P.O. Box 1497<br>Auburn, AL 36831, United States</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: 0; padding-block-start: 0;">
+        <span>&copy; 2013&ndash;2026 KC Concrete Foundations LLC &middot; 3015 Wyndham Industrial Drive, Opelika, AL 36804</span>
+        <span><a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a> &middot; <a href="mailto:estimates@kcconcretefoundations.com">estimates@kcconcretefoundations.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/site.js"></script>
+</body>
+</html>
