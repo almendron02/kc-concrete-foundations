@@ -7,66 +7,78 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0. Cross-document transitions: use the native API where available,
-  // and a short light curtain + entry reveal elsewhere.
-  if (!prefersReducedMotion && !('onpagereveal' in window)) {
-    const curtain = document.createElement('div');
-    curtain.className = 'page-curtain';
-    curtain.setAttribute('aria-hidden', 'true');
-    document.body.append(curtain);
-    document.body.classList.add('page-enter');
+  // 0. Explicit page transitions across browsers (including Safari and Firefox).
+  // The shared header stays in place while the page content enters/exits.
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clearPageMotion = () => {
+    document.body.classList.remove('page-leaving', 'page-entering');
+  };
+  if (!prefersReducedMotion) {
+    document.body.classList.add('page-entering');
     let navigating = false;
-    window.addEventListener('pageshow', () => {
+    window.addEventListener('pageshow', (event) => {
       navigating = false;
-      curtain.classList.remove('is-active');
+      if (event.persisted) clearPageMotion();
     });
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = e.target.closest('a[href]');
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotionQuery.matches) return;
+      const link = event.target.closest('a[href]');
       if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-      const url = new URL(link.href, window.location.href);
-      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return;
-      if (url.pathname === location.pathname && url.search === location.search) return;
-      e.preventDefault();
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+      const canonical = (path) => path.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      if (canonical(url.pathname) === canonical(location.pathname) && url.search === location.search) return;
+      event.preventDefault();
       if (navigating) return;
       navigating = true;
-      curtain.classList.add('is-active');
-      setTimeout(() => location.assign(url.href), 210);
+      document.body.classList.remove('page-entering');
+      document.body.classList.add('page-leaving');
+      setTimeout(() => location.assign(url.href), 260);
     });
   }
 
-  // 1. Reveal each subsequent section once, without moving its background.
-  // No JavaScript, reduced motion, anchor navigation and keyboard focus remain usable.
+  // 1. Reveal the content of every section separately — even long project grids.
+  // No JS or reduced motion: all content is immediately visible.
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const revealTargets = [...document.querySelectorAll('main > section:not(:first-child) > .container')];
+    const targets = new Set();
+    document.querySelectorAll('main > section:not(:first-child) > .container').forEach(group => {
+      [...group.children].forEach(child => {
+        if (child.matches('.visually-hidden, script, style, dialog')) return;
+        if (child.matches('.gallery-grid, .services-grid, .case-grid, .service-grid')) {
+          [...child.children].forEach(card => targets.add(card));
+        } else {
+          targets.add(child);
+        }
+      });
+    });
+    document.querySelectorAll('.footer-callout, .footer-grid > .footer-col, .footer-bottom').forEach(el => targets.add(el));
     const show = (el) => {
-      el.classList.remove('section-reveal-pending');
-      el.classList.add('section-reveal-visible', 'is-visible');
+      el.classList.remove('motion-pending');
+      el.classList.add('motion-visible');
     };
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
           show(entry.target);
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -24px 0px', threshold: 0 });
-    revealTargets.forEach((target) => {
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    let delay = 0;
+    targets.forEach(target => {
       const rect = target.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        target.classList.add('is-visible');
+      if (rect.top < window.innerHeight - 20) {
+        show(target);
         return;
       }
-      target.querySelectorAll('.kpi-card, .service-card, .case-card, .credentials-item, .project-card').forEach((item, idx) => {
-        item.classList.add('stagger-item');
-        item.style.setProperty('--stagger', String(idx % 6));
-      });
-      target.classList.add('section-reveal-pending');
+      target.style.setProperty('--reveal-delay', (delay++ % 3) * 65 + 'ms');
+      target.classList.add('motion-pending');
       target.addEventListener('focusin', () => { show(target); io.unobserve(target); }, { once: true });
       io.observe(target);
     });
-  } else {
-    document.querySelectorAll('.reveal-group').forEach((el) => el.classList.add('is-visible'));
+    reducedMotionQuery.addEventListener?.('change', event => {
+      if (event.matches) { targets.forEach(show); io.disconnect(); clearPageMotion(); }
+    });
   }
 
   // 1b. Cursor Spotlight & Subtle Magnetic CTA (Fine Pointer + Motion Allowed)
@@ -131,8 +143,8 @@
       ticking = false;
       media.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        const distance = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
-        el.style.setProperty('--parallax-y', Math.round(distance * rect.height * 0.075) + 'px');
+        const distance = Math.min(1, Math.max(0, (96 - rect.top) / Math.max(1, rect.height)));
+        el.style.setProperty('--parallax-y', Math.round(distance * rect.height * 0.15) + 'px');
       });
       if (progress) {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -185,7 +197,7 @@
       });
     }
     mobileDrawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => close()));
-    const desktopNav = window.matchMedia('(min-width: 1181px)');
+    const desktopNav = window.matchMedia('(min-width: 1281px)');
     desktopNav.addEventListener?.('change', (event) => { if (event.matches) close(); });
     sync();
   }
