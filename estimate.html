@@ -27,40 +27,36 @@
         <img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062">
       </a>
       <nav aria-label="Primary" class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="credentials.html" class="nav-link">Credentials</a>
         <a href="about.html" class="nav-link">About</a>
-        <a href="estimate.html" class="nav-link" aria-current="page">Contact</a>
       </nav>
       <div class="nav-actions">
         <div class="locale-switch" role="group" aria-label="Language selector">
-          <a href="index.html" aria-current="true">EN</a>
+          <a href="index.html" lang="en" aria-current="true">EN</a>
           <a href="es/index.html" lang="es">ES</a>
         </div>
-        <a href="estimate.html" class="btn btn--accent">
-          <span>Request Estimate</span>
-          <span class="btn__icon-box" aria-hidden="true">
-            <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-            <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-          </span>
-        </a>
-        <button type="button" class="nav-toggle" popovertarget="mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <a href="estimate.html" class="site-action nav-estimate" aria-current="page">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <button type="button" class="nav-toggle" popovertarget="mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-open-label="Open navigation menu" data-close-label="Close navigation menu">
+          <svg class="nav-toggle__open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="nav-toggle__close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </div>
     </div>
-    <nav id="mobile-drawer" popover="auto" aria-label="Mobile" class="mobile-drawer">
+    <nav id="mobile-drawer" popover="auto" aria-label="Mobile navigation" class="mobile-drawer">
       <div class="mobile-drawer__links">
+        <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="projects.html">Projects</a>
         <a href="credentials.html">Credentials</a>
-        <a href="about.html">About Us</a>
-        <a href="estimate.html">Request Estimate</a>
+        <a href="about.html">About</a>
       </div>
-      <div>
-        <p class="mono" style="color: var(--brand-700); margin-block-end: 0.5rem;">ENGLISH &amp; SPANISH DISPATCH</p>
-        <p class="tel-num" style="font-size: 1.25rem; font-weight: 700;">+1 678 629 7100</p>
+      <div class="mobile-drawer__contact">
+        <a href="estimate.html" class="site-action" aria-current="page">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <p>English &amp; Spanish service</p>
+        <a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a>
       </div>
     </nav>
   </header>
@@ -209,9 +205,65 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="border-top: 0; padding-block-start: 0;">
-        <span>&copy; 2013&ndash;2026 KC Concrete Foundations LLC &middot; 3015 Wyndham Industrial Drive, Opelika, AL 36804</span>
-        <span><a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a> &middot; <a href="mailto:estimates@kcconcretefoundations.com">estimates@kcconcretefoundations.com</a></span>
+      <div class="footer-callout">
+        <div class="footer-callout__copy">
+          <p class="footer-callout__brand">KC Concrete Foundations</p>
+          <h2>Ready to build on solid ground?</h2>
+          <p>Send us your drawings or jobsite details for a free, no-obligation estimate. Our team is here to help from planning to pour.</p>
+          <a href="#estimate-form" class="site-action">Request free estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        </div>
+        <dl class="footer-callout__details">
+          <div><dt>Service area</dt><dd>Alabama &amp; Georgia</dd></div>
+          <div><dt>Estimating desk</dt><dd><a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:estimates@kcconcretefoundations.com">estimates@kcconcretefoundations.com</a></dd></div>
+          <div><dt>Languages</dt><dd>English &amp; Spanish</dd></div>
+        </dl>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" aria-label="KC Concrete Foundations Home"><img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062" loading="lazy"></a>
+          <p>Commercial and residential concrete foundations across Alabama and Georgia since 2013.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html#flatwork">Concrete Flatwork</a></li>
+            <li><a href="services.html#slabs">Concrete Slabs</a></li>
+            <li><a href="services.html#driveways">Driveways, Patios &amp; Parking</a></li>
+            <li><a href="services.html#footings">Footings &amp; Columns</a></li>
+            <li><a href="services.html#walls">Concrete Walls</a></li>
+            <li><a href="services.html#repair">Repair &amp; Additions</a></li>
+            <li><a href="services.html#finishing">Concrete Finishing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="credentials.html">Credentials</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="estimate.html">Request estimate</a></li>
+            <li><a href="es/index.html" lang="es">Versión en español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h3>Contact</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a></li>
+            <li><a href="mailto:Office@KCConcreteFoundations.com">Office@KCConcreteFoundations.com</a></li>
+            <li>3015 Wyndham Industrial Drive, Opelika, AL 36804</li>
+            <li>Billing: P.O. Box 1497, Auburn, AL 36831</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2013&ndash;2026 KC Concrete Foundations LLC. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=61567643271499" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/kcconcretefoundations" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
       </div>
     </div>
   </footer>

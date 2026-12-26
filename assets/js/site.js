@@ -150,20 +150,44 @@
     schedule();
   }
 
-  // 2. Mobile drawer aria-expanded sync with native Popover API
+  // 2. Accessible mobile drawer, with support for browsers without Popover.
   const navToggle = document.querySelector('[popovertarget="mobile-drawer"]');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (navToggle && mobileDrawer) {
-    mobileDrawer.addEventListener('toggle', (e) => {
-      navToggle.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
-    });
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (mobileDrawer.matches(':popover-open')) {
-          mobileDrawer.hidePopover();
-        }
+    const nativePopover = typeof mobileDrawer.showPopover === 'function' && typeof mobileDrawer.hidePopover === 'function';
+    const isOpen = () => nativePopover ? mobileDrawer.matches(':popover-open') : mobileDrawer.hasAttribute('data-open');
+    const sync = () => {
+      const open = isOpen();
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? navToggle.dataset.closeLabel : navToggle.dataset.openLabel);
+    };
+    const close = (restoreFocus = false) => {
+      if (!isOpen()) return;
+      if (nativePopover) mobileDrawer.hidePopover();
+      else mobileDrawer.removeAttribute('data-open');
+      sync();
+      if (restoreFocus) navToggle.focus();
+    };
+    if (nativePopover) {
+      mobileDrawer.addEventListener('toggle', sync);
+    } else {
+      mobileDrawer.removeAttribute('popover');
+      navToggle.addEventListener('click', () => {
+        mobileDrawer.toggleAttribute('data-open');
+        sync();
+        if (isOpen()) mobileDrawer.querySelector('a')?.focus();
       });
-    });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen()) close(true);
+      });
+      document.addEventListener('click', (event) => {
+        if (isOpen() && !mobileDrawer.contains(event.target) && !navToggle.contains(event.target)) close();
+      });
+    }
+    mobileDrawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => close()));
+    const desktopNav = window.matchMedia('(min-width: 1181px)');
+    desktopNav.addEventListener?.('change', (event) => { if (event.matches) close(); });
+    sync();
   }
 
   // 3. Project Gallery Filter Buttons
