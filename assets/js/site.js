@@ -7,6 +7,57 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0. Architectural Section Transitions & Cross-Browser Page Transitions
+  const sectionsToTransition = [...document.querySelectorAll('main > section')].slice(1);
+  if (sectionsToTransition.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    sectionsToTransition.forEach((sec) => sec.classList.add('section-transition'));
+    const secObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            secObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.04 }
+    );
+    sectionsToTransition.forEach((sec) => secObserver.observe(sec));
+  }
+
+  // Page transition curtain fallback for browsers without native @view-transition
+  if (!prefersReducedMotion) {
+    const curtain = document.createElement('div');
+    curtain.className = 'page-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    document.body.append(curtain);
+
+    window.addEventListener('pageshow', () => {
+      curtain.classList.remove('is-active');
+    });
+
+    const hasNativeCrossDocVT = 'onpagereveal' in window;
+    if (!hasNativeCrossDocVT) {
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target === '_blank' || link.hasAttribute('download')) return;
+        const rawHref = link.getAttribute('href') || '';
+        if (rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.hash) return;
+
+        e.preventDefault();
+        curtain.classList.add('is-active');
+        setTimeout(() => {
+          window.location.href = url.href;
+        }, 210);
+      });
+    }
+  }
+
   // 1. Staggered & group-isolated scroll reveal (GPU opacity + transform only)
   document.querySelectorAll('.reveal-group').forEach((group) => {
     const items = group.querySelectorAll('.kpi-card, .service-card, .case-card, .credentials-item, .project-card');

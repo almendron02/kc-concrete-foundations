@@ -93,71 +93,47 @@
         <a href="estimate.html">Request Estimate</a>
       </div>
       <div>
-        <p class="mono" style="color: var(--brand-200); margin-block-end: 0.5rem;">ENGLISH &amp; SPANISH DISPATCH</p>
+        <p class="mono" style="color: var(--brand-700); margin-block-end: 0.5rem;">ENGLISH &amp; SPANISH DISPATCH</p>
         <p class="tel-num" style="font-size: 1.25rem; font-weight: 700;">+1 678 629 7100</p>
-        <p style="color: var(--text-on-dark-muted); margin-block-start: 0.25rem;">estimates@kcconcretefoundations.com</p>
+        <p style="color: var(--ink-600); margin-block-start: 0.25rem;">estimates@kcconcretefoundations.com</p>
       </div>
     </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero__media" aria-hidden="true">
-        <img src="assets/img/hero-cover.png" alt="" width="2560" height="1196" fetchpriority="high">
-      </div>
-      <div class="hero__scrim" aria-hidden="true"></div>
-
-      <div class="container hero__inner">
-        <div class="hero__grid">
-          <div>
-            <span class="eyebrow">EST. 2013 &middot; OPELIKA, AL &middot; ALABAMA &amp; GEORGIA</span>
-            <h1 class="display-xl">Commercial &amp; residential concrete built to<br><span class="text-highlight">hold fast.</span></h1>
+    <!-- Hero (Light Architectural Cutout Frame — Single CTA + Floating Preview Card) -->
+    <section class="hero-light">
+      <div class="container">
+        <div class="hero-frame">
+          <div class="hero__media" aria-hidden="true">
+            <img src="assets/img/hero-cover.png" alt="" width="2560" height="1196" fetchpriority="high">
           </div>
-          <div>
-            <p class="hero__urgency">
-              Active crews across Alabama and Georgia. Send your site plans today for a direct bilingual estimate in English or Spanish &mdash; schedules confirmed promptly.
-            </p>
-            <div class="hero__cta-row">
-              <a href="estimate.html" class="btn btn--accent">
-                <span>Request Free Estimate</span>
-                <span class="btn__icon-box" aria-hidden="true">
-                  <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-                  <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-                </span>
-              </a>
-              <a href="projects.html" class="btn btn--outline-dark">
-                <span>Explore Projects</span>
-                <span class="btn__icon-box" aria-hidden="true">
-                  <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-                  <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
+          <div class="hero__scrim" aria-hidden="true"></div>
 
-        <div class="hero-cards">
-          <a href="services.html#slabs" class="hero-card">
-            <div class="hero-card__top">
-              <span class="index-code">01/</span>
-              <span>COMMERCIAL &amp; INDUSTRIAL</span>
+          <div class="hero-cutout">
+            <h1 class="display-xl">Strong foundations<br>since <span class="text-highlight">2013.</span></h1>
+          </div>
+
+          <div class="hero-cta-wrap">
+            <a href="estimate.html" class="btn btn--pill">
+              <span>Request free estimate</span>
+              <span class="btn__icon-box" aria-hidden="true">
+                <svg class="btn__arrow btn__arrow--1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
+                <svg class="btn__arrow btn__arrow--2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <a href="services.html" class="hero-float-card">
+            <div class="hero-float-card__img">
+              <img src="assets/img/srv-slabs.jpg" alt="Commercial and residential concrete slabs" width="2560" height="1882">
             </div>
-            <div class="hero-card__title">Monolithic Slabs &amp; Footings</div>
-          </a>
-          <a href="services.html#walls" class="hero-card">
-            <div class="hero-card__top">
-              <span class="index-code">02/</span>
-              <span>STRUCTURAL STABILITY</span>
-            </div>
-            <div class="hero-card__title">Retaining, Basement &amp; Sea Walls</div>
-          </a>
-          <a href="services.html#driveways" class="hero-card">
-            <div class="hero-card__top">
-              <span class="index-code">03/</span>
-              <span>FLATWORK &amp; FINISHING</span>
-            </div>
-            <div class="hero-card__title">Driveways, Parking &amp; Patios</div>
+            <div class="hero-float-card__title">Commercial &amp; Residential Concrete</div>
+            <p class="hero-float-card__desc">Slabs, footings, walls &amp; flatwork poured across Alabama &amp; Georgia. English &amp; Spanish.</p>
+            <span class="hero-float-card__link">
+              <span>Explore services</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
           </a>
         </div>
       </div>
@@ -437,7 +413,7 @@
       <div class="footer-grid">
         <div class="footer-col">
           <img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062" loading="lazy">
-          <p style="margin-block-start: 1rem; color: var(--text-on-dark-muted); max-width: 34ch; font-size: 0.9375rem;">
+          <p style="margin-block-start: 1rem; color: var(--ink-600); max-width: 34ch; font-size: 0.9375rem;">
             Commercial and residential concrete foundations across Alabama &amp; Georgia since 2013. Service in English &amp; Spanish.
           </p>
         </div>
