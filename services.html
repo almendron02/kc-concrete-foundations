@@ -8,14 +8,26 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Concrete Services | KC Concrete Foundations LLC">
   <meta property="og:description" content="Commercial and residential concrete slabs, footings, walls, flatwork, driveways, repairs, and finishing across Alabama &amp; Georgia.">
-  <meta property="og:image" content="assets/img/og-preview.jpg">
+  <meta property="og:site_name" content="KC Concrete Foundations">
+  <meta property="og:url" content="https://kccfa.netlify.app/services">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://kccfa.netlify.app/assets/img/share-preview.jpg">
+  <meta property="og:image:secure_url" content="https://kccfa.netlify.app/assets/img/share-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KC Concrete Foundations. Built on solid ground. Commercial and residential concrete across Alabama and Georgia, established 2013.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/img/kc-mark.png">
+  <meta name="twitter:title" content="Concrete Services | KC Concrete Foundations LLC">
+  <meta name="twitter:description" content="Commercial and residential concrete slabs, footings, walls, flatwork, driveways, repairs, and finishing across Alabama &amp; Georgia.">
+  <meta name="twitter:image" content="https://kccfa.netlify.app/assets/img/share-preview.jpg">
+  <meta name="twitter:image:alt" content="KC Concrete Foundations. Built on solid ground. Commercial and residential concrete across Alabama and Georgia, established 2013.">
+  <link rel="icon" type="image/png" href="/assets/img/kc-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/design-system.css">
-  <link rel="expect" href="#main-content" blocking="render">
+  <link rel="preload" as="image" href="/assets/img/services-cover.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=3">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -23,22 +35,22 @@
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-link" aria-label="KC Concrete Foundations Home">
-        <img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062">
+      <a href="/index.html" class="brand-link" aria-label="KC Concrete Foundations Home">
+        <img src="/assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062">
       </a>
       <nav aria-label="Primary" class="nav-links">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="services.html" class="nav-link" aria-current="page">Services</a>
-        <a href="projects.html" class="nav-link">Projects</a>
-        <a href="credentials.html" class="nav-link">Credentials</a>
-        <a href="about.html" class="nav-link">About</a>
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/services.html" class="nav-link" aria-current="page">Services</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/credentials.html" class="nav-link">Credentials</a>
+        <a href="/about.html" class="nav-link">About</a>
       </nav>
       <div class="nav-actions">
         <div class="locale-switch" role="group" aria-label="Language selector">
-          <a href="index.html" lang="en" aria-current="true">EN</a>
-          <a href="es/index.html" lang="es">ES</a>
+          <a href="/index.html" lang="en" aria-current="true">EN</a>
+          <a href="/es/index.html" lang="es">ES</a>
         </div>
-        <a href="estimate.html" class="site-action nav-estimate">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <a href="/estimate.html" class="site-action nav-estimate">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <button type="button" class="nav-toggle" popovertarget="mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-open-label="Open navigation menu" data-close-label="Close navigation menu">
           <svg class="nav-toggle__open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="nav-toggle__close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -47,14 +59,14 @@
     </div>
     <nav id="mobile-drawer" popover="auto" aria-label="Mobile navigation" class="mobile-drawer">
       <div class="mobile-drawer__links">
-        <a href="index.html">Home</a>
-        <a href="services.html" aria-current="page">Services</a>
-        <a href="projects.html">Projects</a>
-        <a href="credentials.html">Credentials</a>
-        <a href="about.html">About</a>
+        <a href="/index.html">Home</a>
+        <a href="/services.html" aria-current="page">Services</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/credentials.html">Credentials</a>
+        <a href="/about.html">About</a>
       </div>
       <div class="mobile-drawer__contact">
-        <a href="estimate.html" class="site-action">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <a href="/estimate.html" class="site-action">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <p>English &amp; Spanish service</p>
         <a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a>
       </div>
@@ -66,7 +78,7 @@
       <div class="container">
         <div class="page-hero__frame page-hero__frame--services">
           <div class="page-hero__media" aria-hidden="true">
-            <img src="assets/img/services-cover.jpg" alt="" fetchpriority="high">
+            <img src="/assets/img/services-cover.jpg" alt="" fetchpriority="high">
           </div>
           <div class="page-hero__copy">
         <span class="eyebrow">CONCRETE CAPABILITIES</span>
@@ -92,7 +104,7 @@
           </p>
         </div>
         <figure class="media-frame">
-          <img src="assets/img/srv-flatwork.jpg" alt="Commercial and residential concrete flatwork" width="2560" height="1882" fetchpriority="high">
+          <img src="/assets/img/srv-flatwork.jpg" alt="Commercial and residential concrete flatwork" width="2560" height="1882" fetchpriority="high">
         </figure>
       </div>
     </section>
@@ -100,7 +112,7 @@
     <section id="slabs" class="section section--subtle">
       <div class="container about-grid reveal-group">
         <figure class="media-frame">
-          <img src="assets/img/srv-slabs.jpg" alt="Monolithic and block concrete slab foundations" width="2560" height="1882" loading="lazy">
+          <img src="/assets/img/srv-slabs.jpg" alt="Monolithic and block concrete slab foundations" width="2560" height="1882" loading="lazy">
         </figure>
         <div>
           <span class="eyebrow">02/ SERVICE</span>
@@ -128,7 +140,7 @@
           </p>
         </div>
         <figure class="media-frame">
-          <img src="assets/img/srv-driveways.jpg" alt="Concrete driveway and commercial parking installation" width="2560" height="1882" loading="lazy">
+          <img src="/assets/img/srv-driveways.jpg" alt="Concrete driveway and commercial parking installation" width="2560" height="1882" loading="lazy">
         </figure>
       </div>
     </section>
@@ -136,7 +148,7 @@
     <section id="footings" class="section section--subtle">
       <div class="container about-grid reveal-group">
         <figure class="media-frame">
-          <img src="assets/img/srv-footings.jpg" alt="Structural concrete footings and columns" width="2560" height="1882" loading="lazy">
+          <img src="/assets/img/srv-footings.jpg" alt="Structural concrete footings and columns" width="2560" height="1882" loading="lazy">
         </figure>
         <div>
           <span class="eyebrow">04/ SERVICE</span>
@@ -164,7 +176,7 @@
           </p>
         </div>
         <figure class="media-frame">
-          <img src="assets/img/srv-walls.jpg" alt="Reinforced poured concrete retaining wall" width="2560" height="1882" loading="lazy">
+          <img src="/assets/img/srv-walls.jpg" alt="Reinforced poured concrete retaining wall" width="2560" height="1882" loading="lazy">
         </figure>
       </div>
     </section>
@@ -172,7 +184,7 @@
     <section id="repair" class="section section--subtle">
       <div class="container about-grid reveal-group">
         <figure class="media-frame">
-          <img src="assets/img/srv-repair.jpg" alt="Concrete crack repair, resurfacing, and additions" width="2560" height="1882" loading="lazy">
+          <img src="/assets/img/srv-repair.jpg" alt="Concrete crack repair, resurfacing, and additions" width="2560" height="1882" loading="lazy">
         </figure>
         <div>
           <span class="eyebrow">06/ SERVICE</span>
@@ -200,7 +212,7 @@
           </p>
         </div>
         <figure class="media-frame">
-          <img src="assets/img/srv-finishing.jpg" alt="Troweled and finished concrete surface" width="2560" height="1882" loading="lazy">
+          <img src="/assets/img/srv-finishing.jpg" alt="Troweled and finished concrete surface" width="2560" height="1882" loading="lazy">
         </figure>
       </div>
     </section>
@@ -213,7 +225,7 @@
           <p class="footer-callout__brand">KC Concrete Foundations</p>
           <h2>Ready to build on solid ground?</h2>
           <p>Send us your drawings or jobsite details for a free, no-obligation estimate. Our team is here to help from planning to pour.</p>
-          <a href="estimate.html" class="site-action">Request free estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+          <a href="/estimate.html#estimate-form" class="site-action">Request free estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         </div>
         <dl class="footer-callout__details">
           <div><dt>Service area</dt><dd>Alabama &amp; Georgia</dd></div>
@@ -224,31 +236,31 @@
       </div>
       <div class="footer-grid">
         <div class="footer-col footer-brand">
-          <a href="index.html" aria-label="KC Concrete Foundations Home"><img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062" loading="lazy"></a>
+          <a href="/index.html" aria-label="KC Concrete Foundations Home"><img src="/assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062" loading="lazy"></a>
           <p>Commercial and residential concrete foundations across Alabama and Georgia since 2013.</p>
         </div>
         <div class="footer-col">
           <h3>Services</h3>
           <ul class="footer-links">
-            <li><a href="services.html#flatwork">Concrete Flatwork</a></li>
-            <li><a href="services.html#slabs">Concrete Slabs</a></li>
-            <li><a href="services.html#driveways">Driveways, Patios &amp; Parking</a></li>
-            <li><a href="services.html#footings">Footings &amp; Columns</a></li>
-            <li><a href="services.html#walls">Concrete Walls</a></li>
-            <li><a href="services.html#repair">Repair &amp; Additions</a></li>
-            <li><a href="services.html#finishing">Concrete Finishing</a></li>
+            <li><a href="/services.html#flatwork">Concrete Flatwork</a></li>
+            <li><a href="/services.html#slabs">Concrete Slabs</a></li>
+            <li><a href="/services.html#driveways">Driveways, Patios &amp; Parking</a></li>
+            <li><a href="/services.html#footings">Footings &amp; Columns</a></li>
+            <li><a href="/services.html#walls">Concrete Walls</a></li>
+            <li><a href="/services.html#repair">Repair &amp; Additions</a></li>
+            <li><a href="/services.html#finishing">Concrete Finishing</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3>Company</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="credentials.html">Credentials</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="estimate.html">Request estimate</a></li>
-            <li><a href="es/index.html" lang="es">Versión en español</a></li>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/credentials.html">Credentials</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/estimate.html">Request estimate</a></li>
+            <li><a href="/es/index.html" lang="es">Versión en español</a></li>
           </ul>
         </div>
         <div class="footer-col footer-contact">
@@ -271,6 +283,6 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="/assets/js/site.js?v=3"></script>
 </body>
 </html>

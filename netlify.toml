@@ -1,2 +1,4 @@
 [build]
-  publish = "."
+  # Static site: package the deployable pages and assets without npm.
+  command = "test -f index.html && test -f assets/css/design-system.css && test -f assets/js/site.js && mkdir -p dist && cp -R ./*.html assets es dist/"
+  publish = "dist"

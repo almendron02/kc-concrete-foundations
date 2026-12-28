@@ -8,14 +8,26 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects Portfolio | KC Concrete Foundations LLC">
   <meta property="og:description" content="Before-and-after site work, commercial slabs, retaining walls, basements, driveways, and parking lots across Alabama &amp; Georgia.">
-  <meta property="og:image" content="assets/img/og-preview.jpg">
+  <meta property="og:site_name" content="KC Concrete Foundations">
+  <meta property="og:url" content="https://kccfa.netlify.app/projects">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://kccfa.netlify.app/assets/img/share-preview.jpg">
+  <meta property="og:image:secure_url" content="https://kccfa.netlify.app/assets/img/share-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KC Concrete Foundations. Built on solid ground. Commercial and residential concrete across Alabama and Georgia, established 2013.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/img/kc-mark.png">
+  <meta name="twitter:title" content="Projects Portfolio | KC Concrete Foundations LLC">
+  <meta name="twitter:description" content="Before-and-after site work, commercial slabs, retaining walls, basements, driveways, and parking lots across Alabama &amp; Georgia.">
+  <meta name="twitter:image" content="https://kccfa.netlify.app/assets/img/share-preview.jpg">
+  <meta name="twitter:image:alt" content="KC Concrete Foundations. Built on solid ground. Commercial and residential concrete across Alabama and Georgia, established 2013.">
+  <link rel="icon" type="image/png" href="/assets/img/kc-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/design-system.css">
-  <link rel="expect" href="#main-content" blocking="render">
+  <link rel="preload" as="image" href="/assets/img/proj-wyndham-after.png" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=3">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -23,22 +35,22 @@
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-link" aria-label="KC Concrete Foundations Home">
-        <img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062">
+      <a href="/index.html" class="brand-link" aria-label="KC Concrete Foundations Home">
+        <img src="/assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062">
       </a>
       <nav aria-label="Primary" class="nav-links">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="projects.html" class="nav-link" aria-current="page">Projects</a>
-        <a href="credentials.html" class="nav-link">Credentials</a>
-        <a href="about.html" class="nav-link">About</a>
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/services.html" class="nav-link">Services</a>
+        <a href="/projects.html" class="nav-link" aria-current="page">Projects</a>
+        <a href="/credentials.html" class="nav-link">Credentials</a>
+        <a href="/about.html" class="nav-link">About</a>
       </nav>
       <div class="nav-actions">
         <div class="locale-switch" role="group" aria-label="Language selector">
-          <a href="index.html" lang="en" aria-current="true">EN</a>
-          <a href="es/index.html" lang="es">ES</a>
+          <a href="/index.html" lang="en" aria-current="true">EN</a>
+          <a href="/es/index.html" lang="es">ES</a>
         </div>
-        <a href="estimate.html" class="site-action nav-estimate">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <a href="/estimate.html" class="site-action nav-estimate">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <button type="button" class="nav-toggle" popovertarget="mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-open-label="Open navigation menu" data-close-label="Close navigation menu">
           <svg class="nav-toggle__open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="nav-toggle__close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -47,14 +59,14 @@
     </div>
     <nav id="mobile-drawer" popover="auto" aria-label="Mobile navigation" class="mobile-drawer">
       <div class="mobile-drawer__links">
-        <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="projects.html" aria-current="page">Projects</a>
-        <a href="credentials.html">Credentials</a>
-        <a href="about.html">About</a>
+        <a href="/index.html">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/projects.html" aria-current="page">Projects</a>
+        <a href="/credentials.html">Credentials</a>
+        <a href="/about.html">About</a>
       </div>
       <div class="mobile-drawer__contact">
-        <a href="estimate.html" class="site-action">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <a href="/estimate.html" class="site-action">Request estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <p>English &amp; Spanish service</p>
         <a href="tel:+16786297100" class="tel-num">+1 678 629 7100</a>
       </div>
@@ -66,7 +78,7 @@
       <div class="container">
         <div class="page-hero__frame page-hero__frame--projects">
           <div class="page-hero__media" aria-hidden="true">
-            <img src="assets/img/proj-wyndham-after.png" alt="" fetchpriority="high">
+            <img src="/assets/img/proj-wyndham-after.png" alt="" fetchpriority="high">
           </div>
           <div class="page-hero__copy">
         <span class="eyebrow">FIELD PORTFOLIO &amp; BEFORE/AFTER</span>
@@ -92,14 +104,14 @@
         <div class="gallery-grid reveal-group">
           <article class="project-card" data-category="slabs driveways">
             <div class="project-card__media">
-              <img src="assets/img/proj-wyndham-after.png" alt="Commercial shop slab completed at 3019 Wyndham Industrial Dr, Opelika AL" width="1024" height="478">
+              <img src="/assets/img/proj-wyndham-after.png" alt="Commercial shop slab completed at 3019 Wyndham Industrial Dr, Opelika AL" width="1024" height="478">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">OPELIKA, AL &middot; COMMERCIAL</span>
               <h2 class="display-md">3019 Wyndham Industrial Dr</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Slabs and Parking &mdash; full pad prep, shop floor, and heavy parking apron.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-wyndham-parking.png"
+                data-lightbox-src="/assets/img/proj-wyndham-parking.png"
                 data-lightbox-alt="3019 Wyndham Industrial Dr finished commercial parking and building slab"
                 data-lightbox-title="3019 Wyndham Industrial Dr &mdash; Slabs &amp; Parking"
                 data-lightbox-loc="Opelika, AL">Inspect Photo</button>
@@ -108,14 +120,14 @@
 
           <article class="project-card" data-category="slabs walls">
             <div class="project-card__media">
-              <img src="assets/img/proj-flowery-1.png" alt="Storages at Flowery Branch GA slab and wall construction" width="1024" height="768">
+              <img src="/assets/img/proj-flowery-1.png" alt="Storages at Flowery Branch GA slab and wall construction" width="1024" height="768">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">FLOWERY BRANCH, GA &middot; COMMERCIAL</span>
               <h2 class="display-md">Storages at Flowery Branch</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Multi-bay commercial storage slab and perimeter wall installation.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-flowery-2.png"
+                data-lightbox-src="/assets/img/proj-flowery-2.png"
                 data-lightbox-alt="Flowery Branch GA storage facility concrete walls and slab"
                 data-lightbox-title="Storages at Flowery Branch &mdash; Slab &amp; Walls"
                 data-lightbox-loc="Flowery Branch, GA">Inspect Photo</button>
@@ -124,14 +136,14 @@
 
           <article class="project-card" data-category="slabs">
             <div class="project-card__media">
-              <img src="assets/img/proj-windsor-after.png" alt="Windsor Village Lots 65 and 66 finished concrete slabs" width="1024" height="768" loading="lazy">
+              <img src="/assets/img/proj-windsor-after.png" alt="Windsor Village Lots 65 and 66 finished concrete slabs" width="1024" height="768" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">OPELIKA, AL &middot; RESIDENTIAL</span>
               <h2 class="display-md">Windsor Village Lots 65 &amp; 66</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Side-by-side new construction residential foundation slabs.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-windsor-before.png"
+                data-lightbox-src="/assets/img/proj-windsor-before.png"
                 data-lightbox-alt="Windsor Village Lots 65 and 66 prepared before pour"
                 data-lightbox-title="Windsor Village Lots 65 &amp; 66 &mdash; Before Pour"
                 data-lightbox-loc="Opelika, AL">Inspect Before Photo</button>
@@ -140,14 +152,14 @@
 
           <article class="project-card" data-category="slabs">
             <div class="project-card__media">
-              <img src="assets/img/proj-vecino-after.png" alt="Finished Vecino del Shop concrete slab" width="1024" height="478" loading="lazy">
+              <img src="/assets/img/proj-vecino-after.png" alt="Finished Vecino del Shop concrete slab" width="1024" height="478" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">OPELIKA AREA, AL &middot; SHOP SLAB</span>
               <h2 class="display-md">Vecino del Shop Slab</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Before-and-after reinforced shop slab pour and smooth trowel finish.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-vecino-before.png"
+                data-lightbox-src="/assets/img/proj-vecino-before.png"
                 data-lightbox-alt="Vecino del Shop concrete formwork before pour"
                 data-lightbox-title="Vecino del Shop &mdash; Before Pour"
                 data-lightbox-loc="Opelika Area, AL">Inspect Before Photo</button>
@@ -156,14 +168,14 @@
 
           <article class="project-card" data-category="walls">
             <div class="project-card__media">
-              <img src="assets/img/proj-holliday.png" alt="Poured concrete retaining wall at Holliday Dr, Dadeville AL" width="768" height="1024" loading="lazy">
+              <img src="/assets/img/proj-holliday.png" alt="Poured concrete retaining wall at Holliday Dr, Dadeville AL" width="768" height="1024" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">DADEVILLE, AL &middot; WALLS</span>
               <h2 class="display-md">Holliday Dr Retaining Walls</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Reinforced structural concrete wall protecting sloped grade.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-holliday.png"
+                data-lightbox-src="/assets/img/proj-holliday.png"
                 data-lightbox-alt="Holliday Dr concrete wall"
                 data-lightbox-title="Holliday Dr &mdash; Concrete Walls"
                 data-lightbox-loc="Dadeville, AL">Inspect Photo</button>
@@ -172,14 +184,14 @@
 
           <article class="project-card" data-category="slabs walls">
             <div class="project-card__media">
-              <img src="assets/img/proj-cardinal.png" alt="68 S Cardinal Heights slab and walls project in Dadeville AL" width="1024" height="768" loading="lazy">
+              <img src="/assets/img/proj-cardinal.png" alt="68 S Cardinal Heights slab and walls project in Dadeville AL" width="1024" height="768" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">DADEVILLE, AL &middot; SLAB &amp; WALLS</span>
               <h2 class="display-md">68 S Cardinal Heights</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Custom concrete foundation walls and slab elevation near Lake Martin.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-cardinal.png"
+                data-lightbox-src="/assets/img/proj-cardinal.png"
                 data-lightbox-alt="68 S Cardinal Heights slab and walls"
                 data-lightbox-title="68 S Cardinal Heights &mdash; Slab &amp; Walls"
                 data-lightbox-loc="Dadeville, AL">Inspect Photo</button>
@@ -188,14 +200,14 @@
 
           <article class="project-card" data-category="walls">
             <div class="project-card__media">
-              <img src="assets/img/proj-janet-basement.png" alt="Basement and foundation walls at 846 Janet Dr, Auburn AL" width="768" height="1024" loading="lazy">
+              <img src="/assets/img/proj-janet-basement.png" alt="Basement and foundation walls at 846 Janet Dr, Auburn AL" width="768" height="1024" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">AUBURN, AL &middot; BASEMENT &amp; WALLS</span>
               <h2 class="display-md">846 Janet Dr</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Full poured concrete basement foundation and interior structural walls.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-janet-basement.png"
+                data-lightbox-src="/assets/img/proj-janet-basement.png"
                 data-lightbox-alt="846 Janet Dr poured basement walls"
                 data-lightbox-title="846 Janet Dr &mdash; Basement &amp; Walls"
                 data-lightbox-loc="Auburn, AL">Inspect Photo</button>
@@ -204,14 +216,14 @@
 
           <article class="project-card" data-category="slabs">
             <div class="project-card__media">
-              <img src="assets/img/proj-hwy51.png" alt="Concrete slab project at 14514 Hwy 51, Opelika AL" width="1024" height="768" loading="lazy">
+              <img src="/assets/img/proj-hwy51.png" alt="Concrete slab project at 14514 Hwy 51, Opelika AL" width="1024" height="768" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">OPELIKA, AL &middot; SLAB</span>
               <h2 class="display-md">14514 Hwy 51</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Turnkey concrete slab preparation, placement, and finish.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-hwy51.png"
+                data-lightbox-src="/assets/img/proj-hwy51.png"
                 data-lightbox-alt="14514 Hwy 51 concrete slab"
                 data-lightbox-title="14514 Hwy 51 &mdash; Concrete Slab"
                 data-lightbox-loc="Opelika, AL">Inspect Photo</button>
@@ -220,14 +232,14 @@
 
           <article class="project-card" data-category="slabs">
             <div class="project-card__media">
-              <img src="assets/img/proj-montgomery.png" alt="Block slab foundation in Montgomery AL" width="1024" height="550" loading="lazy">
+              <img src="/assets/img/proj-montgomery.png" alt="Block slab foundation in Montgomery AL" width="1024" height="550" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">MONTGOMERY, AL &middot; BLOCK SLAB</span>
               <h2 class="display-md">Montgomery Block Slab</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Engineered block stem-wall and slab pour tailored to site grade.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-montgomery.png"
+                data-lightbox-src="/assets/img/proj-montgomery.png"
                 data-lightbox-alt="Montgomery AL block slab"
                 data-lightbox-title="Montgomery Block Slab"
                 data-lightbox-loc="Montgomery, AL">Inspect Photo</button>
@@ -236,14 +248,14 @@
 
           <article class="project-card" data-category="driveways">
             <div class="project-card__media">
-              <img src="assets/img/proj-camelot.png" alt="Concrete driveway and patio at Camelot, Opelika AL" width="1024" height="768" loading="lazy">
+              <img src="/assets/img/proj-camelot.png" alt="Concrete driveway and patio at Camelot, Opelika AL" width="1024" height="768" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">OPELIKA, AL &middot; DRIVEWAY &amp; PATIO</span>
               <h2 class="display-md">Camelot Residence</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Clean broom-finished residential driveway and outdoor patio tie-in.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-camelot.png"
+                data-lightbox-src="/assets/img/proj-camelot.png"
                 data-lightbox-alt="Camelot driveway and patio"
                 data-lightbox-title="Camelot &mdash; Driveway &amp; Patio"
                 data-lightbox-loc="Opelika, AL">Inspect Photo</button>
@@ -252,14 +264,14 @@
 
           <article class="project-card" data-category="driveways">
             <div class="project-card__media">
-              <img src="assets/img/proj-lee-driveway.png" alt="Long concrete driveway at 1280 Lee Rd 145, Opelika AL" width="1024" height="478" loading="lazy">
+              <img src="/assets/img/proj-lee-driveway.png" alt="Long concrete driveway at 1280 Lee Rd 145, Opelika AL" width="1024" height="478" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">OPELIKA, AL &middot; DRIVEWAY</span>
               <h2 class="display-md">1280 Lee Rd 145</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Wide-span residential concrete driveway with crisp control joints.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-lee-driveway.png"
+                data-lightbox-src="/assets/img/proj-lee-driveway.png"
                 data-lightbox-alt="1280 Lee Rd 145 driveway"
                 data-lightbox-title="1280 Lee Rd 145 &mdash; Driveway"
                 data-lightbox-loc="Opelika, AL">Inspect Photo</button>
@@ -268,14 +280,14 @@
 
           <article class="project-card" data-category="driveways">
             <div class="project-card__media">
-              <img src="assets/img/proj-hwy49-parking.png" alt="Commercial parking lot concrete at Hwy 49, Dadeville AL" width="1024" height="768" loading="lazy">
+              <img src="/assets/img/proj-hwy49-parking.png" alt="Commercial parking lot concrete at Hwy 49, Dadeville AL" width="1024" height="768" loading="lazy">
             </div>
             <div class="project-card__body">
               <span class="case-card__loc">DADEVILLE, AL &middot; PARKING</span>
               <h2 class="display-md">Hwy 49 Parking Area</h2>
               <p style="color: var(--ink-600); font-size: 0.9375rem;">Heavy-traffic commercial parking concrete pad along Hwy 49.</p>
               <button type="button" class="filter-btn" style="align-self: flex-start; margin-block-start: 0.5rem;"
-                data-lightbox-src="assets/img/proj-hwy49-parking.png"
+                data-lightbox-src="/assets/img/proj-hwy49-parking.png"
                 data-lightbox-alt="Hwy 49 parking concrete"
                 data-lightbox-title="Hwy 49 &mdash; Commercial Parking"
                 data-lightbox-loc="Dadeville, AL">Inspect Photo</button>
@@ -308,7 +320,7 @@
           <p class="footer-callout__brand">KC Concrete Foundations</p>
           <h2>Ready to build on solid ground?</h2>
           <p>Send us your drawings or jobsite details for a free, no-obligation estimate. Our team is here to help from planning to pour.</p>
-          <a href="estimate.html" class="site-action">Request free estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+          <a href="/estimate.html#estimate-form" class="site-action">Request free estimate<span class="site-action__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         </div>
         <dl class="footer-callout__details">
           <div><dt>Service area</dt><dd>Alabama &amp; Georgia</dd></div>
@@ -319,31 +331,31 @@
       </div>
       <div class="footer-grid">
         <div class="footer-col footer-brand">
-          <a href="index.html" aria-label="KC Concrete Foundations Home"><img src="assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062" loading="lazy"></a>
+          <a href="/index.html" aria-label="KC Concrete Foundations Home"><img src="/assets/img/kc-logo.png" alt="KC Concrete Foundations LLC" class="brand-logo" width="4500" height="2062" loading="lazy"></a>
           <p>Commercial and residential concrete foundations across Alabama and Georgia since 2013.</p>
         </div>
         <div class="footer-col">
           <h3>Services</h3>
           <ul class="footer-links">
-            <li><a href="services.html#flatwork">Concrete Flatwork</a></li>
-            <li><a href="services.html#slabs">Concrete Slabs</a></li>
-            <li><a href="services.html#driveways">Driveways, Patios &amp; Parking</a></li>
-            <li><a href="services.html#footings">Footings &amp; Columns</a></li>
-            <li><a href="services.html#walls">Concrete Walls</a></li>
-            <li><a href="services.html#repair">Repair &amp; Additions</a></li>
-            <li><a href="services.html#finishing">Concrete Finishing</a></li>
+            <li><a href="/services.html#flatwork">Concrete Flatwork</a></li>
+            <li><a href="/services.html#slabs">Concrete Slabs</a></li>
+            <li><a href="/services.html#driveways">Driveways, Patios &amp; Parking</a></li>
+            <li><a href="/services.html#footings">Footings &amp; Columns</a></li>
+            <li><a href="/services.html#walls">Concrete Walls</a></li>
+            <li><a href="/services.html#repair">Repair &amp; Additions</a></li>
+            <li><a href="/services.html#finishing">Concrete Finishing</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3>Company</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="credentials.html">Credentials</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="estimate.html">Request estimate</a></li>
-            <li><a href="es/index.html" lang="es">Versión en español</a></li>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/credentials.html">Credentials</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/estimate.html">Request estimate</a></li>
+            <li><a href="/es/index.html" lang="es">Versión en español</a></li>
           </ul>
         </div>
         <div class="footer-col footer-contact">
@@ -366,6 +378,6 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="/assets/js/site.js?v=3"></script>
 </body>
 </html>
